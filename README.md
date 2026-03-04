@@ -24,7 +24,9 @@ Finally, we will compute community detection and compare with ground-truth inter
 We intend to contribute equally at each steps.
 
 ##### Members aliases:
-Emil999emil : Emil Lavanchy-Wilkinson
-Michalokrasa : Michal Okrasa
-TyMakaveli : Tyler Wilson
-lucasFlorianCornet : Lucas Cornet
+| First name | Last Name | Username |
+| :---:   | :---: | :---: |
+| Emil | Lavanchy-Wilkinson | Emil999emil |
+| Michal | Okrasa | Michalokrasa |
+| Tyler | Wilson   | TyMakaveli |
+| Lucas | Cornet | lucasFlorianCornet |
