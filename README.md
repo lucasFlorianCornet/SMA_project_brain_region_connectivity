@@ -29,6 +29,37 @@ Finally, we will compute community detection and compare with ground-truth inter
 
 We intend to contribute equally at each steps.
 
+### Project Timeline
+
+```mermaid
+gantt
+	title SMA Project Timeline (15 Weeks)
+	dateFormat YYYY-MM-DD
+
+	section Kick-off (Weeks 1-4)
+	Start :start, 2026-02-17, 3w
+	Project proposal :milestone, m1, 2026-03-10, 0d
+
+	section V1 (Weeks 5-6)
+	V1 :v1, 2026-03-10, 2w
+
+	section Check Point 1 (Week 6)
+	Check point (v1 demo) :milestone, m2, 2026-03-24, 0d
+
+	section V2 (Weeks 7-12)
+	V2 :v2, 2026-03-24, 6w
+
+	section Check Point 2 (Week 12)
+	Check point (v2 demo) :milestone, m3, 2026-05-05, 0d
+
+	section Report & Demo (Weeks 13-15)
+	Final :final, 2026-05-05, 3w
+
+	section Final (Week 15)
+	Final presentation :milestone, m4, 2026-05-26, 0d
+
+```
+
 ##### Members aliases:
 
 | First name |     Last Name      |      Username      |
