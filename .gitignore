@@ -6,6 +6,8 @@ ENV/
 
 # Dataset (managed by git-annex)
 ds000245/
+ds005892/
+data/license.txt
 
 # Python
 __pycache__/
@@ -62,7 +64,6 @@ nilearn_cache/
 
 # Results and outputs
 results/
-outputs/
 figures/
 *.png
 *.jpg
