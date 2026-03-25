@@ -35,7 +35,6 @@ class LoadNetwork:
         self.graphs_control = []
         self.graphs_parkinson = []
         self.export = export_files
-        # self.export_type = export_type
         self.node_labels = None
 
 
@@ -102,28 +101,20 @@ class LoadNetwork:
         list_control_path = []
         list_parkinson_path = []
 
-        '''
-        ADD COUNTER
-        '''
-        counter = 0
-
         for folder in os.listdir(self.folder_path):
-            if counter < 10: 
-                #  open subfolder and retrieve the labeled csv file
-                if not (folder.endswith('csv') or folder.endswith('json')):
-                    # prepare to open each folder
-                    subfolder_path = os.path.join(self.folder_path, folder)
-                    # use the name to already_classify
-                    control = self._classify_df(folder)
-                    for file in os.listdir(subfolder_path):
-                        if 'labeled' in file:
-                            df_path = os.path.join(subfolder_path, file)
-                            if control :
-                                list_control_path.append(df_path) # add the subject id here
-                            else:
-                                list_parkinson_path.append(df_path)
-
-            counter +=1 
+            #  open subfolder and retrieve the labeled csv file
+            if not (folder.endswith('csv') or folder.endswith('json')):
+                # prepare to open each folder
+                subfolder_path = os.path.join(self.folder_path, folder)
+                # use the name to already_classify
+                control = self._classify_df(folder)
+                for file in os.listdir(subfolder_path):
+                    if 'labeled' in file:
+                        df_path = os.path.join(subfolder_path, file)
+                        if control :
+                            list_control_path.append(df_path) # add the subject id here
+                        else:
+                            list_parkinson_path.append(df_path)
 
         return list_control_path, list_parkinson_path
     
