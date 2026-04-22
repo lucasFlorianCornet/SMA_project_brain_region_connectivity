@@ -65,9 +65,11 @@ nilearn_cache/
 # Results and outputs
 results/
 figures/
-*.png
+
 *.jpg
 *.pdf
 
 # Logs
 *.log
+DTI_data
+Seed_results_DTI
