@@ -11,7 +11,7 @@ folder_path = os.path.join('outputs', 'graphs')
 folder_output_path = os.path.join('outputs', 'exported_graphs')
 os.makedirs(folder_output_path, exist_ok=True)
 
-file_type_export = 'file_type' # pickle, graphml, both or None
+file_type_export = 'graphml' # pickle, graphml, both or None
 get_graph = False
 
 def main():
