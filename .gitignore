@@ -3,6 +3,7 @@ venv/
 env/
 ENV/
 .venv/
+venv_ged/
 
 # Dataset (managed by git-annex)
 ds000245/
