@@ -88,13 +88,6 @@ class LoadNetwork:
         '''
         Get all FULL csv path from subfolder and store them in self.graph_healthy or self.graph_parkinson:
         (patient_id, edge_list, node_label)
-
-        --------------------------
-        PROTOTYPE VERSION
-        --------------------------
-
-
-
         '''
         # ensure self._extract_edge_list_summary done
         self._extract_edge_list_summary()
@@ -243,6 +236,3 @@ class LoadNetwork:
         # plus we should be able to retrieve grpahs directly without exporting necessarily
 
 
-    def wrapper(self):
-        self._pandas_to_networkx()
-        
