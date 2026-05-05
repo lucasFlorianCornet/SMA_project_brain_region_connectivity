@@ -180,22 +180,93 @@ print("All packages imported successfully!")
 ```
 
 ---
+## Step 6: Set Up Bipartite GED Module (Advanced Analysis)
+
+The Bipartite Graph Edit Distance (GED) analysis is stored in a specialized sub-module. Because it requires high-maintenance dependencies (notably `GED4py`), it is encapsulated in its own directory with a dedicated virtual environment.
+
+### Why is this isolated?
+
+1. **Dependency Conflict Prevention:** `GED4py` requires specific legacy versions of `numpy` and `Cython` to compile. Putting these in the main project would break modern packages like `nilearn`.
+2. **Compilation Requirements:** This module requires C++ Build Tools. By isolating it, we ensure that team members only interested in the primary analysis don't have to install heavy compiler sets.
+3. **Modular Design:** This allows the bipartite dissimilarity logic to be portable and independent of the main pipeline's versioning.
+
+### 6.1 Prerequisites: C++ Build Tools (Windows Only)
+
+Before initializing the environment, you **must** have the C++ compiler installed, or `GED4py` will fail to install.
+
+1. Download the **[Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/)**.
+2. Run the installer and select the workload: **"Desktop development with C++"**.
+3. Ensure **"MSVC v14x - VS 2022 C++ x64/x86 build tools"** and **"Windows 10/11 SDK"** are checked.
+4. Install and restart your computer.
+
+### 6.2 Navigate to the Module
+```powershell
+cd module/bipartite_dissimilarity
+```
+
+### 6.3 Initialize the GED Environment
+You must install the build dependencies manually before running the requirements file to ensure the compiler can find them.
+
+```powershell
+# Create environment
+python -m venv venv_ged
+
+# Activate (Windows)
+.\venv_ged\Scripts\activate
+
+# Activate (Mac/Linux)
+source venv_ged/bin/activate
+
+# 1. Install build-essential tools first
+pip install --upgrade pip
+pip install numpy Cython setuptools
+
+# 2. Install requirements with build isolation disabled
+# This flag is CRITICAL to ensure pip uses the numpy/cython we just installed
+pip install --no-build-isolation -r requirements_ged.txt
+```
+
+### 6.4 Register the GED Kernel
+To use the notebooks in this subfolder, link this environment to Jupyter:
+
+```powershell
+pip install ipykernel
+python -m ipykernel install --user --name=venv_ged --display-name "Python (GED-Module)"
+```
+
+# How to Operate This Project
+Since this project uses a Dual-Environment Strategy, follow these best practices:
+
+Which Environment do I use?
+- Main Analysis (parkinson_connectome_analysis.ipynb): Use the standard venv and the "Python (SMA Project)" kernel.
+
+- GED Analysis (module/bipartite_dissimilarity/notebooks/): Use the venv_ged and the "Python (GED-Module)" kernel.
+
+Working Across Folders
+The GED notebooks are configured to "reach out" and use utility scripts (like graph_utils.py) from the main project root via sys.path manipulation.
+
+- DO NOT copy scripts between folders.
+
+- If you modify a shared script in the root src/ folder, it will automatically update for both the main analysis and the GED module.
+
+---
 
 ## Project Structure
 
 ```
 SMA_project_brain_region_connectivity/
-├── ds000245/                          # Dataset (git-annex managed)
-│   ├── sub-CTL01/                     # Control subjects
-│   ├── sub-ODN*/                      # Parkinson's patients (de novo)
-│   ├── sub-ODP*/                      # Parkinson's patients (previously treated)
-│   └── ...
-├── venv/                              # Python virtual environment (gitignored)
-├── parkinson_connectome_analysis.ipynb # Main analysis notebook
-├── requirements.txt                   # Python dependencies
-├── git-annex-remote-openneuro        # Special remote script
-├── SETUP.md                          # This file
-└── README.md                         # Project overview
+├── ds000245/                           # Dataset (git-annex managed)
+├── src/                                # Main shared utilities (graph_utils, etc.)
+├── module/
+│   └── bipartite_dissimilarity/        # Isolated GED analysis branch
+│       ├── venv_ged/                   # Dedicated venv for GED (gitignored)
+│       ├── src_bpged/                  # Bipartite GED logic
+│       ├── notebooks/                  # GED-specific notebooks
+│       └── requirements_ged.txt        # Specialized dependencies (GED4py, Cython)
+├── venv/                               # Main project environment (gitignored)
+├── parkinson_connectome_analysis.ipynb  # Main analysis notebook
+├── requirements.txt                    # Main Python dependencies
+└── SETUP.md                            # This file
 ```
 
 ---
