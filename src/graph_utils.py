@@ -15,6 +15,61 @@ from pathlib import Path
 # Loading
 # ---------------------------------------------------------------------------
 
+def load_graphs_by_group(graphs_dir):
+    '''
+    Load all subject graphs from edge list CSVs, split into 3 groups:
+    Control, PD-MCI, PD-NC.
+
+    Parameters
+    ----------
+    graphs_dir : str or Path
+        Directory containing per-subject subdirectories and
+        edge_list_summary_*.csv
+
+    Returns
+    -------
+    dict : {'Control': [nx.Graph, ...], 'PD-MCI': [nx.Graph, ...], 'PD-NC': [nx.Graph, ...]}
+    '''
+    graphs_dir = Path(graphs_dir)
+
+    # Find summary CSV
+    summary_files = list(graphs_dir.glob('edge_list_summary_*.csv'))
+    if not summary_files:
+        raise FileNotFoundError(f'No edge_list_summary_*.csv found in {graphs_dir}')
+    summary_df = pd.read_csv(summary_files[0])
+
+    groups = {'Control': [], 'PD-MCI': [], 'PD-NC': []}
+
+    for _, row in summary_df.iterrows():
+        subject_id = row['subject_id']
+        group = row['group']
+        if group not in groups:
+            continue
+
+        subject_dir = graphs_dir / subject_id
+        labeled_files = list(subject_dir.glob('edgelist_labeled_*.csv'))
+        if not labeled_files:
+            continue
+
+        df = pd.read_csv(labeled_files[0])
+        df = df[df['weight'] != 0]
+        G = nx.from_pandas_edgelist(
+            df, source='source', target='target',
+            edge_attr='weight', create_using=nx.Graph
+        )
+        # Add node label attributes
+        label_map = dict(zip(df['source'], df['source_label']))
+        nx.set_node_attributes(G, label_map, name='label')
+        # Remove background node 0 if present
+        if 0 in G:
+            G.remove_node(0)
+        groups[group].append(G)
+
+    for g, gs in groups.items():
+        print(f'Loaded {len(gs):2d} graphs — {g}')
+    return groups
+
+
 def load_graphml_graphs(exported_dir):
     '''
     Load all GraphML graphs from the exported_graphs directory.
@@ -61,6 +116,19 @@ def get_positive_subgraph(G):
     return G.edge_subgraph(pos_edges).copy()
 
 
+def get_absval_subgraph(G):
+    '''
+    Return a copy where every edge weight is replaced by its absolute value.
+
+    Retains anticorrelated edges (negative weights) but treats them as strong
+    connections, allowing comparison with the positive-only variant.
+    '''
+    G_abs = G.copy()
+    for u, v, d in G_abs.edges(data=True):
+        d['weight'] = abs(d.get('weight', 0))
+    return G_abs
+
+
 def add_distance_attribute(G):
     '''
     Add ``distance = 1 - weight`` to every edge (returns a copy).
@@ -91,6 +159,22 @@ def prepare_graph_for_paths(G):
     '''
     G_pos = get_positive_subgraph(G)
     G_dist = add_distance_attribute(G_pos)
+    G_lcc = get_largest_component(G_dist)
+    return G_lcc
+
+
+def prepare_graph_for_paths_absval(G):
+    '''
+    Prepare graph for path-based measures using absolute-value weights:
+    1. Replace all weights with |weight| (retains anticorrelated edges)
+    2. Add distance = 1 - |weight|
+    3. Return largest connected component
+
+    Use alongside prepare_graph_for_paths for sensitivity analysis of
+    the impact of discarding anticorrelations.
+    '''
+    G_abs = get_absval_subgraph(G)
+    G_dist = add_distance_attribute(G_abs)
     G_lcc = get_largest_component(G_dist)
     return G_lcc
 
