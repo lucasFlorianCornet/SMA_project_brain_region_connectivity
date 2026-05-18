@@ -8,12 +8,12 @@ class BPGraphEditDistance:
     Class implementing the Bipartite Graph Edit Distance (BP-GED).
     """
 
-    def __init__(self, g1: nx.Graph, g2: nx.Graph, tau: float) -> None:
+    def __init__(self, g1, g2, tau):
         self.g1 = g1
         self.g2 = g2
         self.tau = tau
 
-        # Map matrix indices to actual node IDs to handle non-sequential nodes
+        # map matrix indices to actual node id's to handle non sequential nodes
         self.nodes1 = list(g1.nodes)
         self.nodes2 = list(g2.nodes)
 
@@ -22,29 +22,28 @@ class BPGraphEditDistance:
         self.size_c = self.n1 + self.n2
 
     # ---- Node costs ----
-    def cost_node_sub(self, u, v) -> float:
-        # Comparison based on the 'label' attribute defined in LoadNetwork
+    def cost_node_sub(self, u, v) :
         label1 = self.g1.nodes[u].get('label', "")
         label2 = self.g2.nodes[v].get('label', "")
         return 0.0 if label1 == label2 else self.tau
 
-    def cost_node_del(self, u) -> float:
+    def cost_node_del(self, u):
         return self.tau
 
-    def cost_node_ins(self, v) -> float:
+    def cost_node_ins(self, v):
         return self.tau
 
     # ---- Edge costs ----
-    def cost_edge_sub(self, e1, e2) -> float:
+    def cost_edge_sub(self, e1, e2):
         return float(0)
 
-    def cost_edge_del(self, e) -> float:
+    def cost_edge_del(self, e):
         return self.tau
 
-    def cost_edge_ins(self, e) -> float:
+    def cost_edge_ins(self, e):
         return self.tau
 
-    def create_cost_matrix(self) -> np.ndarray:
+    def create_cost_matrix(self):
         """
         Creates a cost matrix for the BP GED.
         
@@ -79,7 +78,7 @@ class BPGraphEditDistance:
 
         return C
 
-    def augment_cost_matrix(self, C: np.ndarray) -> np.ndarray:
+    def augment_cost_matrix(self, C) :
         """
         Creates the augmented matrix C*.
         
@@ -120,7 +119,7 @@ class BPGraphEditDistance:
         return C_star
 
 
-    def solve_lsap(self, C_star: np.ndarray) -> List[int]:
+    def solve_lsap(self, C_star) :
         """
         Computes the optimal assignment.
 
@@ -138,7 +137,7 @@ class BPGraphEditDistance:
 
         return col_ind
 
-    def compute_node_cost(self, C: np.ndarray, col_ind: List[int]) -> float:
+    def compute_node_cost(self, C, col_ind) :
         """
         Computes the cost of the node edit operations implied by the assignment.
 
@@ -165,7 +164,7 @@ class BPGraphEditDistance:
         return node_cost
 
 
-    def compute_edge_cost(self, col_ind: List[int]) -> float:
+    def compute_edge_cost(self, col_ind) :
         edge_cost = 0
         for i in range(self.size_c):
             if i < self.n1:
@@ -185,7 +184,7 @@ class BPGraphEditDistance:
         return (edge_cost * self.tau) / 2
         
 
-    def compute(self) -> float:
+    def compute(self):
         """
         Computes the BPGED between g1 and g2.
         """
