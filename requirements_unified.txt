@@ -1,0 +1,36 @@
+# -----------------------------------------------------------------------
+# Unified requirements for the single Docker container.
+# numpy is pinned to 1.26.4 — the highest version compatible with GED4py.
+# nilearn 0.13.1 and all other main-analysis packages work on numpy 1.26.
+# -----------------------------------------------------------------------
+
+# Build tools (must be installed before GED4py)
+Cython==3.2.4
+setuptools==82.0.1
+
+# Core scientific stack (numpy pinned for GED4py compatibility)
+numpy==1.26.4
+scipy==1.17.1
+scikit-learn==1.8.0
+pandas==3.0.1
+matplotlib==3.10.8
+seaborn==0.13.2
+tqdm>=4.0.0
+statsmodels>=0.14.0
+
+# Neuroimaging
+nilearn==0.13.1
+nibabel==5.4.2
+
+# Graph analysis
+networkx==3.6.1
+
+# GED module (installed with --no-build-isolation so it finds numpy/cython above)
+GED4py @ git+https://github.com/chilligerchief/GED4py.git@14eada7778d15dfbaca5fb724b20ed7ff8c2f43d
+
+# Jupyter
+jupyter==1.1.1
+jupyterlab==4.5.6
+ipykernel==7.2.0
+ipywidgets==8.1.8
+notebook==7.5.5

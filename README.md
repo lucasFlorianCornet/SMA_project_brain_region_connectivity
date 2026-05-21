@@ -68,3 +68,58 @@ gantt
 |   Michal   |       Okrasa       |    Michalokrasa    |
 |   Tyler    |       Wilson       |     TyMakaveli     |
 |   Lucas    |       Cornet       | lucasFlorianCornet |
+
+---
+
+## Running Locally (without Docker)
+
+```bash
+python -m venv .venv
+source .venv/bin/activate       # macOS/Linux
+# .venv\Scripts\activate        # Windows
+
+pip install -r requirements.txt
+```
+
+Then launch JupyterLab:
+
+```bash
+jupyter lab
+```
+
+> **Note:** `requirements.txt` uses unpinned ranges and does not install `GED4py`. For full GED module support use the Docker setup below.
+
+---
+
+## Running the Project with Docker
+
+Docker is the recommended way to run this project. It bundles all dependencies — including the GED module's legacy build requirements — into a single container, so no local Python environment setup is needed.
+
+### Prerequisites
+
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) installed and running
+- Internet access during `docker build` (to clone and download the ~2.17 GB dataset)
+
+### 1. Build the image
+
+```bash
+docker compose build
+```
+
+This runs once (or when dependencies change). It installs all Python packages, compiles GED4py, and downloads the `ds005892` dataset from OpenNeuro (~2.17 GB). Expect **~10 minutes** on first build.
+
+**Subsequent rebuilds after code changes are fast** (~1–2 min) because Docker caches the dataset download and dependency install layers. Those layers only re-run if the dataset URL or `requirements_unified.txt` change.
+
+### 2. Start JupyterLab
+
+```bash
+docker compose up
+```
+
+Open **http://localhost:8888** in your browser. The kernel **"Python (SMA Project)"** has access to all packages from both the main analysis and the GED module. All data is already inside the container — no further setup needed.
+
+To stop:
+
+```bash
+docker compose down
+```
