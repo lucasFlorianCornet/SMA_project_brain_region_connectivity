@@ -123,3 +123,21 @@ To stop:
 ```bash
 docker compose down
 ```
+
+### 3. Run all the notebooks in predefined order
+
+Run the notebooks in the `notebooks/` directory in numerical order. Each notebook depends on outputs produced by the previous one.
+
+| Notebook                                             | Description                                                                                                                                                                                                                               |
+| ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `00_data_loading.ipynb`                              | Loads fMRI time series, computes connectivity matrices with bandpass filtering, applies a proportional threshold (top 10% of edges), and exports per-subject edge-list CSVs to `outputs/graphs/`. **Must be run first.**                  |
+| `01_global_measures.ipynb`                           | Computes whole-graph (global) measures per subject — density, clustering coefficient, shortest path length, communicability, and diffusion distance — and compares them across Control vs Parkinson groups.                               |
+| `02_centrality.ipynb`                                | Computes node-level centrality measures (degree, strength, closeness, betweenness, eigenvector) per subject and compares distributions across groups, with a focus on somatomotor ROIs.                                                   |
+| `03_similarity.ipynb`                                | Computes pairwise node similarity measures (vertex similarity, Jaccard, cosine) and compares them across groups, targeting motor-relevant brain regions.                                                                                  |
+| `04_community_detection.ipynb`                       | Applies Louvain, Greedy Modularity, Label Propagation, and Girvan-Newman community detection on a single subject graph and on positive/negative edge subgraphs.                                                                           |
+| `05_community_detection_iterable_v2.nbconvert.ipynb` | Iterates community detection across all subjects; saves per-subject community maps and a summary CSV (`community_reports_summary.csv`).                                                                                                   |
+| `06_graph_analysis_v2.ipynb`                         | Batch-processes all subject graphs using the community maps from notebook 05; produces per-subject community tables, interaction heatmaps, and aggregate CSVs in `outputs/graphs/`.                                                       |
+| `07_subgraph_dissimilarity.ipynb`                    | Computes pairwise subgraph dissimilarity (BP-GED and Spectral Graph Matching) across all Yeo-network subgraphs, benchmarks the algorithms, and runs statistical tests (Kruskal-Wallis, Mann-Whitney U). Requires GED4py — **use Docker**. |
+| `08_cosmograph_rendering.ipynb`                      | Interactive graph visualisation using the Cosmograph widget (optional, for exploration only).                                                                                                                                             |
+
+> **Note:** Notebook `07_subgraph_dissimilarity.ipynb` requires the `GED4py` library, which is only available in the Docker environment.
