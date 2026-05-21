@@ -61,7 +61,8 @@ RUN mkdir -p /lab \
     && ln -s /workspace/notebooks /lab/notebooks \
     && ln -s /workspace/src       /lab/src \
     && ln -s /workspace/module    /lab/module \
-    && ln -s /workspace/data      /lab/data
+    && ln -s /workspace/data      /lab/data \
+    && ln -s /workspace/outputs   /lab/outputs
 
 # ── Jupyter kernel ───────────────────────────────────────────────────────────
 RUN python -m ipykernel install --sys-prefix --name=sma_project --display-name "Python (SMA Project)"
