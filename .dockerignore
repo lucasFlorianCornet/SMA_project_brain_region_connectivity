@@ -1,0 +1,37 @@
+# Dataset — managed inside the container via git-annex, never copied from host
+ds005892/
+ds000245/
+data/
+
+# Python virtual environments
+venv/
+env/
+ENV/
+.venv/
+venv_ged/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.so
+.eggs/
+*.egg-info/
+
+# Jupyter checkpoints and cache
+.ipynb_checkpoints/
+notebooks/nilearn_cache/
+
+# Git internals (large, not needed in image)
+.git/
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Logs and temporary files
+*.log
+
+outputs/

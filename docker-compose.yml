@@ -1,0 +1,12 @@
+services:
+  sma:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: sma-brain-connectivity:latest
+    container_name: sma_brain_connectivity
+    ports:
+      - "8888:8888"
+    environment:
+      - PYTHONPATH=/workspace
+    restart: unless-stopped
