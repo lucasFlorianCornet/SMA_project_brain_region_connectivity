@@ -124,6 +124,31 @@ To stop:
 docker compose down
 ```
 
+### Quick Demo Mode (< 2 min execution)
+
+For a fast demonstration with reduced data (6 subjects, 100 ROIs, no expensive computations):
+
+```bash
+# Build once (same image as main)
+docker compose build
+
+# Run in demo mode on port 8889
+docker compose -f docker-compose-demo.yml up
+```
+
+Open **http://localhost:8889** in your browser. The demo mode:
+
+- Processes only 2 subjects per group (6 total vs 55)
+- Uses 100 ROIs instead of 400 (faster time-series extraction)
+- Skips small-worldness computation (the expensive random-graph generation)
+- Runs in under 2 minutes vs ~10+ minutes for full analysis
+
+To stop:
+
+```bash
+docker compose -f docker-compose-demo.yml down
+```
+
 ### 3. Run all the notebooks in predefined order
 
 Run the notebooks in the `notebooks/` directory in numerical order. Each notebook depends on outputs produced by the previous one.

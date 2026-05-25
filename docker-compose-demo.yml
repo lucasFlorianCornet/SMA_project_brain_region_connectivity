@@ -1,0 +1,13 @@
+services:
+  sma:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: sma-brain-connectivity:latest
+    container_name: sma_brain_connectivity_demo
+    ports:
+      - "8888:8888"
+    environment:
+      - PYTHONPATH=/workspace
+      - DEMO_MODE=1 # Enable demo mode: fewer subjects, smaller graphs, skip expensive computations
+    restart: unless-stopped
